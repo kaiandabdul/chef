@@ -1,33 +1,33 @@
 import { CoreMessage, generateText, LanguageModelUsage } from 'ai';
 import * as walkdir from 'walkdir';
-import { path } from 'chef-agent/utils/path';
-import { ChefResult, ChefModel } from './types';
+import { path } from 'helix-agent/utils/path';
+import { HelixResult, HelixModel } from './types';
 import { copyFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'fs';
 import { execFileSync } from 'child_process';
-import { ChatContextManager } from 'chef-agent/ChatContextManager';
+import { ChatContextManager } from 'helix-agent/ChatContextManager';
 import { UIMessage } from 'ai';
 import { deploy, npmInstall, runTypecheck } from './convexBackend';
-import { StreamingMessageParser } from 'chef-agent/message-parser';
+import { StreamingMessageParser } from 'helix-agent/message-parser';
 import { withConvexBackend } from './convexBackend';
-import { initializeConvexAuth } from 'chef-agent/convexAuth';
-import { deployTool } from 'chef-agent/tools/deploy';
-import { ROLE_SYSTEM_PROMPT } from 'chef-agent/prompts/system';
+import { initializeConvexAuth } from 'helix-agent/convexAuth';
+import { deployTool } from 'helix-agent/tools/deploy';
+import { ROLE_SYSTEM_PROMPT } from 'helix-agent/prompts/system';
 import { generateId } from 'ai';
-import { ConvexToolSet, SystemPromptOptions } from 'chef-agent/types';
-import { npmInstallTool, npmInstallToolParameters } from 'chef-agent/tools/npmInstall';
-import { lookupDocsTool } from 'chef-agent/tools/lookupDocs';
-import { getConvexDeploymentNameTool } from 'chef-agent/tools/getConvexDeploymentName';
-import { cleanupAssistantMessages } from 'chef-agent/cleanupAssistantMessages';
-import { generalSystemPrompt } from 'chef-agent/prompts/system';
-import { makePartId } from 'chef-agent/partId';
-import { logger } from 'chef-agent/utils/logger';
+import { ConvexToolSet, SystemPromptOptions } from 'helix-agent/types';
+import { npmInstallTool, npmInstallToolParameters } from 'helix-agent/tools/npmInstall';
+import { lookupDocsTool } from 'helix-agent/tools/lookupDocs';
+import { getConvexDeploymentNameTool } from 'helix-agent/tools/getConvexDeploymentName';
+import { cleanupAssistantMessages } from 'helix-agent/cleanupAssistantMessages';
+import { generalSystemPrompt } from 'helix-agent/prompts/system';
+import { makePartId } from 'helix-agent/partId';
+import { logger } from 'helix-agent/utils/logger';
 import { traced, wrapTraced } from 'braintrust';
-import { viewTool } from 'chef-agent/tools/view';
-import { editTool, editToolParameters } from 'chef-agent/tools/edit';
-import { renderFile } from 'chef-agent/utils/renderFile';
-import { renderDirectory } from 'chef-agent/utils/renderDirectory';
-import { viewParameters } from 'chef-agent/tools/view';
-import { lookupDocsParameters, docs, type DocKey } from 'chef-agent/tools/lookupDocs';
+import { viewTool } from 'helix-agent/tools/view';
+import { editTool, editToolParameters } from 'helix-agent/tools/edit';
+import { renderFile } from 'helix-agent/utils/renderFile';
+import { renderDirectory } from 'helix-agent/utils/renderDirectory';
+import { viewParameters } from 'helix-agent/tools/view';
+import { lookupDocsParameters, docs, type DocKey } from 'helix-agent/tools/lookupDocs';
 
 const MAX_STEPS = 32;
 const MAX_DEPLOYS = 10;
@@ -47,7 +47,7 @@ const IGNORED_FILENAMES = [
 
 const TEMPLATE_DIR = '../template';
 
-export async function chefTask(model: ChefModel, outputDir: string, userMessage: string): Promise<ChefResult> {
+export async function helixTask(model: HelixModel, outputDir: string, userMessage: string): Promise<HelixResult> {
   if (!path.isAbsolute(outputDir)) {
     throw new Error(`outputDir ${outputDir} must be an absolute path`);
   }

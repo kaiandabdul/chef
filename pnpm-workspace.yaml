@@ -1,6 +1,6 @@
 packages:
-  - 'chefshot'
+  - 'helixshot'
   - 'test-kitchen'
-  - 'chef-agent'
+  - 'helix-agent'
   # You can add more workspace packages here later if needed
   # - "packages/*"

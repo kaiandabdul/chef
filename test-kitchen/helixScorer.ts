@@ -1,7 +1,7 @@
 import * as braintrust from 'braintrust';
-import { ChefResult } from './types.js';
+import { HelixResult } from './types.js';
 
-export async function chefScorer(props: braintrust.EvalScorerArgs<string, ChefResult, void>) {
+export async function helixScorer(props: braintrust.EvalScorerArgs<string, HelixResult, void>) {
   return [
     {
       name: '1/Deploys',
