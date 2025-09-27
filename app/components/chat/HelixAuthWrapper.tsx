@@ -11,9 +11,9 @@ import { useLocalStorage } from '@uidotdev/usehooks';
 import { api } from '@convex/_generated/api';
 import { toast } from 'sonner';
 import { fetchOptIns } from '~/lib/convexOptins';
-import { setChefDebugProperty } from 'chef-agent/utils/chefDebug';
+import { setHelixDebugProperty } from 'helix-agent/utils/helixDebug';
 import { useAuth } from '@workos-inc/authkit-react';
-type ChefAuthState =
+type HelixAuthState =
   | {
       kind: 'loading';
     }
@@ -25,29 +25,29 @@ type ChefAuthState =
       sessionId: Id<'sessions'>;
     };
 
-const ChefAuthContext = createContext<{
-  state: ChefAuthState;
-}>(null as unknown as { state: ChefAuthState });
+const HelixAuthContext = createContext<{
+  state: HelixAuthState;
+}>(null as unknown as { state: HelixAuthState });
 
-export function useChefAuth() {
-  const state = useContext(ChefAuthContext);
+export function useHelixAuth() {
+  const state = useContext(HelixAuthContext);
   if (state === null) {
-    throw new Error('useChefAuth must be used within a ChefAuthProvider');
+    throw new Error('useHelixAuth must be used within a HelixAuthProvider');
   }
   return state.state;
 }
 
-export function useChefAuthContext() {
-  const state = useContext(ChefAuthContext);
+export function useHelixAuthContext() {
+  const state = useContext(HelixAuthContext);
   if (state === null) {
-    throw new Error('useChefAuth must be used within a ChefAuthProvider');
+    throw new Error('useHelixAuth must be used within a HelixAuthProvider');
   }
   return state;
 }
 
 export const SESSION_ID_KEY = 'sessionIdForConvex';
 
-export const ChefAuthProvider = ({
+export const HelixAuthProvider = ({
   children,
   redirectIfUnauthenticated,
 }: {
@@ -70,7 +70,7 @@ export const ChefAuthProvider = ({
       setSessionIdFromLocalStorage(sessionId);
       sessionIdStore.set(sessionId);
       if (sessionId) {
-        setChefDebugProperty('sessionId', sessionId);
+        setHelixDebugProperty('sessionId', sessionId);
       }
     }
 
@@ -167,7 +167,7 @@ export const ChefAuthProvider = ({
 
   const isLoading = sessionId === undefined || isConvexAuthLoading;
   const isUnauthenticated = sessionId === null || !isAuthenticated;
-  const state: ChefAuthState = isLoading
+  const state: HelixAuthState = isLoading
     ? { kind: 'loading' }
     : isUnauthenticated
       ? { kind: 'unauthenticated' }
@@ -179,5 +179,5 @@ export const ChefAuthProvider = ({
     window.location.href = '/';
   }
 
-  return <ChefAuthContext.Provider value={{ state }}>{children}</ChefAuthContext.Provider>;
+  return <HelixAuthContext.Provider value={{ state }}>{children}</HelixAuthContext.Provider>;
 };

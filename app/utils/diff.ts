@@ -1,6 +1,6 @@
 import { createTwoFilesPatch } from 'diff';
-import type { AbsolutePath } from 'chef-agent/utils/workDir';
-import type { FileMap } from 'chef-agent/types';
+import type { AbsolutePath } from 'helix-agent/utils/workDir';
+import type { FileMap } from 'helix-agent/types';
 
 interface ModifiedFile {
   type: 'diff' | 'file';

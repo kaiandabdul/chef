@@ -1,7 +1,7 @@
 {
-  "name": "chefshot",
+  "name": "helixshot",
   "version": "1.0.0",
-  "description": "Run a prompt through Chef via browser automation",
+  "description": "Run a prompt through Helix via browser automation",
   "main": "interact.ts",
   "type": "module",
   "scripts": {
@@ -9,7 +9,7 @@
     "postinstall": "playwright install chromium"
   },
   "bin": {
-    "chefshot": "./chefshot.js"
+    "helixshot": "./helixshot.js"
   },
   "dependencies": {
     "@playwright/test": "^1.42.1",
